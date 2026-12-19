@@ -5,7 +5,7 @@
 
 Kode pendamping artikel:
 
-> Noviaranny Islamiaty. *Prediksi Konformal Bersyarat Kelas untuk Triase Rontgen Dada Balita: Jaminan Cakupan, Ukuran Kalibrasi Lokal, dan Ketahanan terhadap Penurunan Mutu Citra.* Naskah dikirim ke StatMat: Jurnal Statistika dan Matematika, Universitas Pamulang.
+> Noviaranny Islamiaty. *Prediksi Konformal Bersyarat Kelas untuk Triase Rontgen Dada Balita: Jaminan Cakupan, Ukuran Kalibrasi Lokal, dan Penurunan Mutu Citra.* Naskah dikirim ke StatMat: Jurnal Statistika dan Matematika, Universitas Pamulang.
 
 Rontgen dada balita diklasifikasikan ke tiga kelas (normal, pneumonia bakteri, pneumonia virus) dengan CNN. Prediksi konformal *split* lalu mengubah keluarannya menjadi himpunan label. Kasus dengan himpunan berisi satu kelas diputuskan otomatis; kasus lain dirujuk ke dokter.
 
