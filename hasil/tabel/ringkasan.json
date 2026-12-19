@@ -1,0 +1,93 @@
+{
+ "data": {
+  "n_citra": 5856,
+  "n_kelompok": 3118,
+  "per_bagian": {
+   "train": 3510,
+   "pool": 1759,
+   "val": 587
+  }
+ },
+ "audit_kebocoran": {
+  "n_images": 5856,
+  "n_keys": 3119,
+  "n_groups": 3118,
+  "exact_duplicates": 32,
+  "near_duplicate_rule": "Pearson r >= 0.98 (thumbnail 32x32)",
+  "near_duplicate_pairs": 34,
+  "near_duplicate_pairs_with_different_label": 0,
+  "threshold_sensitivity": {
+   "0.999": [
+    34,
+    0
+   ],
+   "0.99": [
+    34,
+    0
+   ],
+   "0.98": [
+    34,
+    0
+   ],
+   "0.97": [
+    50,
+    5
+   ],
+   "0.95": [
+    1532,
+    470
+   ]
+  },
+  "dhash_hamming_le2_pairs": 199537,
+  "dhash_hamming_le2_pairs_with_different_label": 91576,
+  "keys_shared_by_original_train_and_test": 170
+ },
+ "raps_param": {
+  "densenet121_ens": [
+   0.2,
+   0
+  ],
+  "efficientnet_b0_ens": [
+   0.2,
+   1
+  ],
+  "resnet50_ens": [
+   0.2,
+   1
+  ],
+  "densenet121_s0": [
+   0.2,
+   1
+  ]
+ },
+ "konfigurasi": {
+  "ARCHS": [
+   "densenet121",
+   "efficientnet_b0",
+   "resnet50"
+  ],
+  "SEEDS": [
+   0,
+   1,
+   2
+  ],
+  "EPOCHS": 15,
+  "IMG_SIZE": 224,
+  "ALPHAS": [
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "N_RESPLIT": 1000,
+  "QUICK_TEST": false
+ },
+ "versi": {
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "numpy": "2.4.6"
+ },
+ "gpu": "Tesla T4"
+}

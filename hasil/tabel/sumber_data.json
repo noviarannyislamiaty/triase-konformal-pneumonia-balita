@@ -1,0 +1,17 @@
+{
+  "sumber_utama": "Kermany D, Zhang K, Goldbaum M. Mendeley Data V2, 2018. doi:10.17632/rscbjbr9sj.2",
+  "salinan_unduhan": "https://huggingface.co/datasets/hf-vision/chest-xray-pneumonia",
+  "revisi": "c1a67c18df1a52ec332ffc00418f4eaa61a9f2bc",
+  "berkas_parquet": [
+    "test-00000-of-00001.parquet",
+    "train-00000-of-00007.parquet",
+    "train-00001-of-00007.parquet",
+    "train-00002-of-00007.parquet",
+    "train-00003-of-00007.parquet",
+    "train-00004-of-00007.parquet",
+    "train-00005-of-00007.parquet",
+    "train-00006-of-00007.parquet",
+    "validation-00000-of-00001.parquet"
+  ],
+  "citra_ditulis": 5856
+}

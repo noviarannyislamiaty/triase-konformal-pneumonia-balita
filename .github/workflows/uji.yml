@@ -24,3 +24,4 @@ jobs:
       - run: pip install numpy pandas scipy scikit-learn matplotlib pillow requests nbclient nbformat ipykernel
       - run: python -m ipykernel install --user
       - run: python scripts/uji_cepat.py
+      - run: python scripts/reproduksi_dari_logit.py

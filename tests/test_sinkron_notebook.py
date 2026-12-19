@@ -36,20 +36,31 @@ def test_notebook_dijalankan_penuh_di_gpu_bukan_mode_uji():
     assert "GPU: Tesla T4" in OUT
 
 
+def test_tabel_hasil_sama_dengan_keluaran_notebook():
+    import pandas as pd
+    t = pd.read_csv(os.path.join(ROOT, "hasil", "tabel", "tabel2_kinerja_diskriminatif.csv"))
+    baris = t[t.model == "resnet50_ens"].iloc[0]
+    assert baris.macroF1 == "0.8274 [0.8047, 0.8512]"
+    t4 = pd.read_csv(os.path.join(ROOT, "hasil", "tabel", "tabel4_konformal_ringkasan.csv"))
+    q = t4[(t4.model == "densenet121_ens") & (t4.metode == "LAC") & (t4.alpha == 0.1)].iloc[0]
+    assert f"{q.cakupan_Virus_rerata:.4f}" == "0.8478" and f"{q.singleton_rerata:.4f}" == "0.8062"
+
+
 def test_angka_utama_readme_ada_di_keluaran_notebook():
     harus_ada = [
         "Hugging Face hf-vision/chest-xray-pneumonia @ c1a67c18df: 5856 citra",
         "Kunci pasien yang muncul di train bawaan DAN test bawaan: 170",
         '"n_groups": 3118',
         "pool       842     475    442  1759       906",
-        "efficientnet_b0_ens 0.8391 [0.8157, 0.8626] 0.8267 [0.8050, 0.8491] 0.9399 [0.9253, 0.9531]",
-        "densenet121_ens 0.8283 [0.8025, 0.8526] 0.8214 [0.7973, 0.8437] 0.9373 [0.9211, 0.9525]",
-        "resnet50_ens 0.8272 [0.8024, 0.8518] 0.8204 [0.7967, 0.8430] 0.9349 [0.9171, 0.9501]",
-        "0.10          0.8157  1.1736     0.8251",      # LAC alpha 0,10: cakupan Virus, |C|, otomatis
-        "0.10          0.8975  1.2570     0.7228",      # Mondrian alpha 0,10
+        "KELOMPOK_DHASH 440 KUNCI 3119",
+        "efficientnet_b0_ens 0.8351 [0.8102, 0.8601] 0.8231 [0.7993, 0.8466] 0.9377 [0.9225, 0.9518]",
+        "densenet121_ens 0.8277 [0.8038, 0.8520] 0.8254 [0.8032, 0.8476] 0.9384 [0.9218, 0.9531]",
+        "resnet50_ens 0.8385 [0.8137, 0.8635] 0.8274 [0.8047, 0.8512] 0.9348 [0.9158, 0.9518]",
+        "0.10          0.8478  1.1935     0.8062",      # LAC alpha 0,10: cakupan Virus, |C|, otomatis
+        "0.10          0.8984  1.2434     0.7261",      # Mondrian alpha 0,10
         "8    0.10     0.02   0.10    380",             # n_min
-        "0.2               0.0983  0.0165  0.9040",     # kapasitas rujukan 20%
-        "Total pelatihan + inferensi: 36.5 menit",
+        "0.2               0.1048  0.0149  0.8968",     # kapasitas rujukan 20%
+        "Total pelatihan + inferensi: 35.2 menit",
     ]
     for s in harus_ada:
         assert s in OUT, s
