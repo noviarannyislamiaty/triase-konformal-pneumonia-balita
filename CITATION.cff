@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Jika memakai kode ini, silakan sitasi artikel dan repositori ini."
+title: "Prediksi Konformal Bersyarat Kelas untuk Triase Rontgen Dada Balita"
+authors:
+  - family-names: "Noviaranny"
+    given-names: "Islamiaty"
+    affiliation: "Magister Teknik Informatika, Universitas Pamulang"
+    email: "noviarannyislamiaty98@gmail.com"
+repository-code: "https://github.com/noviarannyislamiaty/triase-konformal-pneumonia-balita"
+license: MIT
+date-released: "2026-12-19"
+keywords:
+  - prediksi konformal
+  - pneumonia balita
+  - rontgen dada
+  - kalibrasi probabilitas

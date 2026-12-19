@@ -1,0 +1,15 @@
+# Uji dan mode QUICK_TEST (CPU). Eksekusi penuh dilaporkan di Colab dengan
+# Python 3.13.18, torch 2.14.1+cu130, torchvision 0.29.1+cu130.
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+pillow
+requests
+torch
+torchvision
+pytest
+nbclient
+nbformat
+ipykernel

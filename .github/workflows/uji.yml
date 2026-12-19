@@ -1,0 +1,26 @@
+name: uji
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas scipy pytest
+      - run: pytest -q
+  notebook-mode-uji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy pandas scipy scikit-learn matplotlib pillow requests nbclient nbformat ipykernel
+      - run: python -m ipykernel install --user
+      - run: python scripts/uji_cepat.py
