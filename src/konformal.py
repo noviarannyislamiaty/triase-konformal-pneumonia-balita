@@ -19,7 +19,7 @@ def group_split(df, fracs, seed):
     assign = {}
     names = list(fracs)
     for c in sorted(gl.unique()):
-        gs = gl.index[gl == c].to_numpy(); rng.shuffle(gs)
+        gs = gl.index[gl == c].to_numpy().copy(); rng.shuffle(gs)   # .copy(): pandas >= 3 mengembalikan larik hanya-baca
         tot = gsize[gs].sum(); cum = 0; bounds = np.cumsum([fracs[n] for n in names]) * tot
         for g in gs:
             k = int(np.searchsorted(bounds, cum + gsize[g] / 2)); assign[g] = names[min(k, len(names) - 1)]; cum += gsize[g]

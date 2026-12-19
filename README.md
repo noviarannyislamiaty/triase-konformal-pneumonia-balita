@@ -63,7 +63,7 @@ Untuk menjaga cakupan dalam dua poin persentase dari target 90% dengan peluang 9
 
 - **Analisis 3 (kapasitas rujukan).** Kode memilih α dengan menghitung kuantil dari separuh kedua set kalibrasi (c₂) dan mengukur laju rujukan pada separuh pertama (c₁). Himpunan untuk set uji juga dibentuk dari kuantil c₂. Karena c₂ ikut menentukan α, jaminan sampel berhingga tidak berlaku persis untuk α terpilih. Secara empiris, cakupan yang terwujud tetap sedikit di atas 1 − α terpilih pada keempat kapasitas (lihat `hasil/ringkasan_angka.md`). Untuk penerapan, pilih α hanya dari c₁. Hal ini juga dinyatakan di artikel.
 - **Kunci nama berkas** bukan identitas pasien yang terverifikasi. Penggabungan duplikat mengurangi kemungkinan kebocoran, tetapi tidak menghilangkannya.
-- `group_split` mengandalkan kunci kelompok berupa teks, seperti pada data asli. Pada pandas 3, kunci berupa bilangan bulat menghasilkan larik hanya-baca sehingga `rng.shuffle` gagal.
+- **Kompatibilitas pandas ≥ 3.** Pada `group_split`, `.to_numpy()` kini diikuti `.copy()` karena pandas ≥ 3 mengembalikan larik hanya-baca sehingga `rng.shuffle` gagal. Perubahan satu baris ini tidak mengubah hasil: urutan acak dan pembagian data tetap sama. Keluaran yang tersimpan di notebook berasal dari eksekusi sebelum perbaikan ini.
 
 ## Lingkungan eksekusi yang dilaporkan
 
