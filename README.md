@@ -14,6 +14,7 @@ Rontgen dada balita diklasifikasikan ke tiga kelas (normal, pneumonia bakteri, p
 | Lokasi | Isi |
 |---|---|
 | `notebook/pneumonia_konformal_colab.ipynb` | Notebook lengkap **beserta keluaran** dari eksekusi penuh di Google Colab (GPU Tesla T4). Semua angka di artikel berasal dari eksekusi ini. |
+| `notebook/arsip/eksekusi_pertama.ipynb` | Eksekusi penuh pertama (Colab T4) dengan kode dan pembagian data yang sama. Angkanya sedikit berbeda karena pelatihan GPU tidak deterministik, tetapi polanya sama; artikel menyebutnya sebagai pemeriksaan ketahanan. Perbaikan `.copy()` pandas belum ada di versi ini. |
 | `src/konformal.py` | Fungsi inti (pembagian per kelompok pasien, LAC, APS, RAPS, Mondrian, metrik himpunan, distribusi Beta, *n* minimum), disalin apa adanya dari notebook supaya dapat diuji tanpa GPU. |
 | `tests/` | 31 uji `pytest`: jaminan cakupan pada data sintetis, Tabel 5 dan peluang teori Tabel 6, koreksi efek desain, serta kecocokan `src/`, tabel hasil, dan angka utama dengan keluaran notebook. |
 | `scripts/uji_cepat.py` | Menjalankan seluruh notebook dari awal sampai akhir dalam mode uji (`QUICK_TEST=1`, data sintetis, CPU, ±3 menit). |
@@ -66,7 +67,7 @@ Untuk menjaga cakupan dalam dua poin persentase dari target 90% dengan peluang 9
 
 ## Catatan untuk pembaca
 
-- **Determinisme.** Pelatihan di GPU tidak sepenuhnya deterministik walaupun benihnya tetap, sehingga menjalankan ulang notebook dapat memberi angka yang sedikit berbeda (kesimpulannya tetap sama). Angka di artikel berasal dari eksekusi yang keluarannya tersimpan di notebook dan di `hasil/`. Semua analisis sesudah pelatihan dapat diperiksa ulang secara persis dari logit dengan `scripts/reproduksi_dari_logit.py`.
+- **Determinisme.** Pelatihan di GPU tidak sepenuhnya deterministik walaupun benihnya tetap, sehingga menjalankan ulang notebook dapat memberi angka yang sedikit berbeda (kesimpulannya tetap sama). Angka di artikel berasal dari eksekusi yang keluarannya tersimpan di notebook dan di `hasil/`. Eksekusi pertama disimpan di `notebook/arsip/` sebagai pembanding: macro-F1 ketiga ensembel 0,820–0,827 (eksekusi utama 0,823–0,827), cakupan Virus LAC pada α = 0,10 sebesar 0,816 (0,848), dan Mondrian menjaga ketiga kelas sekitar 0,90 pada keduanya. Semua analisis sesudah pelatihan dapat diperiksa ulang secara persis dari logit dengan `scripts/reproduksi_dari_logit.py`.
 
 - **Analisis 3 (kapasitas rujukan).** Kode memilih α dengan menghitung kuantil dari separuh kedua set kalibrasi (c₂) dan mengukur laju rujukan pada separuh pertama (c₁). Himpunan untuk set uji juga dibentuk dari kuantil c₂. Karena c₂ ikut menentukan α, jaminan sampel berhingga tidak berlaku persis untuk α terpilih. Secara empiris, cakupan yang terwujud tetap sedikit di atas 1 − α terpilih pada keempat kapasitas (lihat `hasil/ringkasan_angka.md`). Untuk penerapan, pilih α hanya dari c₁. Hal ini juga dinyatakan di artikel.
 - **Kunci nama berkas** bukan identitas pasien yang terverifikasi. Penggabungan duplikat mengurangi kemungkinan kebocoran, tetapi tidak menghilangkannya.
